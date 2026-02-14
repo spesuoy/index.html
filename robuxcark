@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Robux Çarkı</title>
+<style>
+body{
+    background:#111;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+canvas{
+    margin-top:30px;
+}
+button{
+    padding:15px 30px;
+    font-size:18px;
+    background:#00ff99;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🎡 Robux Çarkı</h1>
+
+<canvas id="wheel" width="400" height="400"></canvas>
+<br><br>
+<button onclick="spin()">Çevir</button>
+<h2 id="result"></h2>
+
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+const visualRewards = [100,120,130,140,150,250,500,800];
+const realRewards = [100,120,130,140,150,250]; // 500 ve 800 YOK
+
+const colors = ["#ff4757","#ffa502","#2ed573","#1e90ff","#3742fa","#a29bfe","#ff6b81","#7bed9f"];
+
+let rotation = 0;
+
+function drawWheel(){
+    const center = 200;
+    const radius = 180;
+    const angle = 2 * Math.PI / visualRewards.length;
+
+    for(let i=0;i<visualRewards.length;i++){
+        ctx.beginPath();
+        ctx.moveTo(center,center);
+        ctx.arc(center,center,radius,i*angle,(i+1)*angle);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.save();
+        ctx.translate(center,center);
+        ctx.rotate(i*angle + angle/2);
+        ctx.fillStyle="white";
+        ctx.fillText(visualRewards[i], radius-60, 0);
+        ctx.restore();
+    }
+}
+
+drawWheel();
+
+function spin(){
+    const reward = realRewards[Math.floor(Math.random()*realRewards.length)];
+    document.getElementById("result").innerText = "🎉 Kazandığın: "+reward+" Robux";
+}
+</script>
+
+</body>
+</html>
